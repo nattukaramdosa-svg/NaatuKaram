@@ -46,106 +46,129 @@ const DosaItem = ({ name, description, image }: { name: string, description: str
 
 const FireBackground = () => {
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      {/* Base Flickering Glow */}
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#0a0502]">
+      {/* Intense Base Flickering Glow */}
       <motion.div 
         animate={{ 
-          opacity: [0.4, 0.7, 0.5, 0.8, 0.4],
+          opacity: [0.5, 0.9, 0.6, 1, 0.5],
+          scale: [1, 1.05, 1],
         }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-brand-red/20 to-transparent" 
+        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-0 left-0 w-full h-2/3 bg-gradient-to-t from-brand-red/30 via-brand-red/10 to-transparent" 
       />
       
-      {/* Embers - Increased count and variety */}
-      {[...Array(60)].map((_, i) => (
+      {/* Flame Tongues - Rising flickering shapes */}
+      {[...Array(8)].map((_, i) => (
+        <motion.div
+          key={`flame-${i}`}
+          animate={{ 
+            height: ['20vh', '40vh', '25vh', '45vh', '20vh'],
+            opacity: [0.1, 0.3, 0.15, 0.35, 0.1],
+            x: [0, 10, -10, 5, 0],
+          }}
+          transition={{ 
+            duration: 3 + Math.random() * 2, 
+            repeat: Infinity, 
+            ease: "easeInOut",
+            delay: i * 0.5
+          }}
+          className="absolute bottom-0 w-32 bg-gradient-to-t from-brand-red/40 to-transparent blur-3xl"
+          style={{ left: `${(i * 15)}%` }}
+        />
+      ))}
+
+      {/* High-Intensity Embers - Increased count to 120 */}
+      {[...Array(120)].map((_, i) => (
         <motion.div
           key={`ember-${i}`}
           initial={{ 
             opacity: 0, 
             y: '110vh', 
             x: `${Math.random() * 100}vw`,
-            scale: Math.random() * 0.6 + 0.1
+            scale: Math.random() * 0.7 + 0.1
           }}
           animate={{ 
-            opacity: [0, 1, 0.5, 1, 0],
-            y: '-10vh',
+            opacity: [0, 1, 0.6, 1, 0],
+            y: '-20vh',
             x: `${(Math.random() * 100)}vw`,
-            rotate: Math.random() * 360
+            rotate: Math.random() * 720
           }}
           transition={{ 
-            duration: Math.random() * 10 + 5,
+            duration: Math.random() * 6 + 3, // Faster rising
             repeat: Infinity,
             ease: "linear",
-            delay: Math.random() * 20,
+            delay: Math.random() * 15,
             opacity: {
-              times: [0, 0.1, 0.5, 0.9, 1],
-              duration: Math.random() * 10 + 5
+              times: [0, 0.1, 0.4, 0.8, 1],
+              duration: Math.random() * 6 + 3
             }
           }}
-          className="absolute w-1 h-1 bg-brand-gold rounded-full blur-[0.5px]"
+          className="absolute w-1 h-1 bg-brand-gold rounded-full"
           style={{
-            boxShadow: i % 3 === 0 
-              ? '0 0 10px #FF4500, 0 0 20px #FF0000' 
-              : '0 0 8px #FFD700, 0 0 15px #8B0000'
+            filter: 'blur(0.4px)',
+            boxShadow: i % 4 === 0 
+              ? '0 0 12px #FF4500, 0 0 24px #FF0000' 
+              : '0 0 8px #FFD700, 0 0 16px #8B0000'
           }}
         />
       ))}
 
-      {/* Smoke Particles */}
-      {[...Array(15)].map((_, i) => (
+      {/* Swirling Smoke/Ash */}
+      {[...Array(20)].map((_, i) => (
         <motion.div
           key={`smoke-${i}`}
           initial={{ 
             opacity: 0, 
             y: '110vh', 
             x: `${Math.random() * 100}vw`,
-            scale: Math.random() * 2 + 1
+            scale: Math.random() * 3 + 1
           }}
           animate={{ 
-            opacity: [0, 0.15, 0],
-            y: '-20vh',
+            opacity: [0, 0.2, 0],
+            y: '-30vh',
             x: `${(Math.random() * 100)}vw`,
+            rotate: i % 2 === 0 ? 360 : -360
           }}
           transition={{ 
-            duration: Math.random() * 15 + 10,
+            duration: Math.random() * 12 + 8,
             repeat: Infinity,
             ease: "linear",
             delay: Math.random() * 10
           }}
-          className="absolute w-20 h-20 bg-black/40 rounded-full blur-[40px]"
+          className="absolute w-24 h-24 bg-black/50 rounded-full blur-[50px]"
         />
       ))}
 
-      {/* Large Heat Waves */}
+      {/* Heat Distortion Waves */}
+      <motion.div 
+        animate={{ 
+          opacity: [0.15, 0.3, 0.15],
+          scale: [1, 1.25, 1],
+          x: [-50, 50, -50],
+          y: [0, -40, 0]
+        }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -bottom-40 -left-40 w-[1000px] h-[1000px] bg-brand-red/20 rounded-full blur-[180px]"
+      />
       <motion.div 
         animate={{ 
           opacity: [0.1, 0.2, 0.1],
-          scale: [1, 1.2, 1],
-          x: [-30, 30, -30],
-          y: [0, -20, 0]
+          scale: [1, 1.4, 1],
+          x: [50, -50, 50],
+          y: [0, -50, 0]
         }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -bottom-20 -left-20 w-[800px] h-[800px] bg-brand-red/15 rounded-full blur-[150px]"
-      />
-      <motion.div 
-        animate={{ 
-          opacity: [0.05, 0.15, 0.05],
-          scale: [1, 1.3, 1],
-          x: [30, -30, 30],
-          y: [0, -30, 0]
-        }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        className="absolute -bottom-40 -right-20 w-[1000px] h-[1000px] bg-brand-gold/10 rounded-full blur-[180px]"
+        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        className="absolute -bottom-60 -right-40 w-[1200px] h-[1200px] bg-brand-gold/15 rounded-full blur-[220px]"
       />
       
-      {/* Central Heat Core */}
+      {/* Central Blazing Core */}
       <motion.div 
         animate={{ 
-          opacity: [0.05, 0.1, 0.05],
-          scale: [1, 1.1, 1],
+          opacity: [0.1, 0.2, 0.1],
+          scale: [1, 1.15, 1],
         }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -bottom-60 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-brand-red/10 rounded-full blur-[200px]"
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -bottom-80 left-1/2 -translate-x-1/2 w-[1400px] h-[800px] bg-brand-red/15 rounded-full blur-[250px]"
       />
     </div>
   );
@@ -205,7 +228,7 @@ export default function App() {
             </div>
             <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] mb-6">
               The Soul of <span className="text-brand-gold">Spicy</span> <br />
-              Rayalaseema <span className="text-brand-red italic underline decoration-brand-gold underline-offset-8">Dosa</span>
+              Rayalaseema <span className="text-brand-gold italic underline decoration-brand-red underline-offset-8">Dosa</span>
             </h1>
             <p className="text-lg text-gray-400 mb-10 max-w-lg leading-relaxed">
               Experience the fiery passion of NaatuKaram. Hand-crafted dosas served with our signature Erra Karam (Red Chili Paste) and authentic Rayalaseema spices. Just like Amma makes it.
